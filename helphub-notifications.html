@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HelpHub AI — Notifications</title>
+<!-- <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"> -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #eeeae2;
+    --surface: #ffffff;
+    --surface2: #f7f4f0;
+    --border: rgba(0,0,0,0.08);
+    --text: #1a1c18;
+    --muted: #8a8880;
+    --accent: #1e6b5a;
+    --panel-bg: #1e3330;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 0% 0%, rgba(170,215,190,0.45) 0%, transparent 45%),
+      radial-gradient(ellipse at 100% 0%, rgba(255,210,160,0.4) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 100%, rgba(210,200,235,0.2) 0%, transparent 50%);
+    min-height: 100vh;
+    /* font-family: var(--font-body); */
+    font-family: "Saira", sans-serif;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* PAGE WRAP */
+  .page-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 32px 60px;
+    width: 100%;
+    flex: 1;
+  }
+
+  /* HERO BANNER */
+  .hero-banner {
+    background: var(--panel-bg);
+    border-radius: 0 0 22px 22px;
+    padding: 36px 44px 52px;
+    margin-bottom: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 85% 50%, rgba(42,140,110,0.14) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .banner-eyebrow {
+    font-size: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+    margin-bottom: 16px;
+  }
+  .banner-h1 {
+    font-family: var(--font-head);
+    font-size: clamp(26px, 3.5vw, 42px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    max-width: 580px;
+  }
+
+  /* NAV — overlapping the banner bottom */
+  nav {
+    display: flex;
+    align-items: center;
+    max-width: 780px;
+    margin: -22px auto 0;
+    padding: 0 32px;
+    position: relative;
+    z-index: 10;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: rgba(238,234,226,0.82);
+    backdrop-filter: blur(14px);
+    border-radius: 14px;
+    padding: 10px 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    gap: 8px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .logo-box {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    font-family: var(--font-head);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin-left: auto;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+    padding: 6px 14px;
+    border-radius: 9px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active {
+    color: var(--text);
+    background: var(--surface);
+    font-weight: 500;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  /* FEED PANEL */
+  .feed-panel {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 30px 28px 8px;
+    margin-top: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+  }
+  .panel-eyebrow {
+    font-size: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .panel-h2 {
+    font-family: var(--font-head);
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  /* NOTIFICATION ITEMS */
+  .notif-list { display: flex; flex-direction: column; }
+
+  .notif-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    transition: background 0.15s;
+    border-radius: 8px;
+    cursor: default;
+  }
+  .notif-item:last-child { border-bottom: none; padding-bottom: 20px; }
+  .notif-item:hover { background: var(--surface2); padding-left: 10px; padding-right: 10px; margin: 0 -10px; }
+
+  .notif-body { flex: 1; min-width: 0; }
+  .notif-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 5px;
+  }
+  .notif-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .meta-dot { color: rgba(0,0,0,0.2); font-size: 10px; }
+
+  .notif-badge {
+    flex-shrink: 0;
+    font-family: var(--font-head);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 8px;
+    letter-spacing: 0.01em;
+  }
+  .badge-unread {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid rgba(0,0,0,0.09);
+  }
+  .badge-read {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-banner { animation: fadeUp 0.4s ease both; }
+  nav          { animation: fadeUp 0.4s 0.08s ease both; }
+  .feed-panel  { animation: fadeUp 0.4s 0.14s ease both; }
+
+  .notif-item {
+    opacity: 0;
+    animation: fadeUp 0.35s ease both;
+  }
+  .notif-item:nth-child(1)  { animation-delay: 0.18s; }
+  .notif-item:nth-child(2)  { animation-delay: 0.22s; }
+  .notif-item:nth-child(3)  { animation-delay: 0.26s; }
+  .notif-item:nth-child(4)  { animation-delay: 0.30s; }
+  .notif-item:nth-child(5)  { animation-delay: 0.33s; }
+  .notif-item:nth-child(6)  { animation-delay: 0.36s; }
+  .notif-item:nth-child(7)  { animation-delay: 0.39s; }
+  .notif-item:nth-child(8)  { animation-delay: 0.42s; }
+  .notif-item:nth-child(9)  { animation-delay: 0.45s; }
+</style>
+</head>
+<body>
+
+<!-- HERO BANNER (full width, no side padding) -->
+<div class="hero-banner">
+  <div style="max-width:780px; margin:0 auto; padding:0 12px;">
+    <div class="banner-eyebrow">Notifications</div>
+    <h1 class="banner-h1">Stay updated on requests, helpers, and trust signals.</h1>
+  </div>
+</div>
+
+<!-- NAV (overlaps banner) -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-box">H</div>
+      HelpHub AI
+    </a>
+    <ul class="nav-links">
+      <li><a href="./helphub-home.html">Dashboard</a></li>
+      <li><a href="./helphub-explore.html">Explore</a></li>
+      <li><a href="./helphub-notifications.html" class="active">Notifications</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page-wrap">
+
+  <!-- FEED PANEL -->
+  <div class="feed-panel">
+    <div class="panel-eyebrow">Live Updates</div>
+    <h2 class="panel-h2">Notification feed</h2>
+
+    <div class="notif-list">
+
+      <div class="notif-item">
+        <div class="notif-body">
+          <div class="notif-title">"Need help" was marked as solved</div>
+          <div class="notif-meta">Status <span class="meta-dot">•</span> Just now</div>
+        </div>
+        <span class="notif-badge badge-unread">Unread</span>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-body">
+          <div class="notif-title">Ayesha Khan offered help on "Need help"</div>
+          <div class="notif-meta">Match <span class="meta-dot">•</span> Just now</div>
+        </div>
+        <span class="notif-badge badge-unread">Unread</span>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-body">
+          <div class="notif-title">Your request "Need help" is now live in the community feed</div>
+          <div class="notif-meta">Request <span class="meta-dot">•</span> Just now</div>
+        </div>
+        <span class="notif-badge badge-unread">Unread</span>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-body">
+          <div class="notif-title">"Need help making my portfolio responsive before demo day" was marked as solved</div>
+          <div class="notif-meta">Status <span class="meta-dot">•</span> Just now</div>
+        </div>
+        <span class="notif-badge badge-unread">Unread</span>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-body">
+          <div class="notif-title">"Need help making my portfolio responsive before demo day" was marked as solved</div>
+          <div class="notif-meta">Status <span class="meta-dot">•</span> Just now</div>
+        </div>
+        <span class="notif-badge badge-unread">Unread</span>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-body">
+          <div class="notif-title">"Need help making my portfolio responsive before demo day" was marked as solved</div>
+          <div class="notif-meta">Status <span class="meta-dot">•</span> Just now</div>
+        </div>
+        <span class="notif-badge badge-unread">Unread</span>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-body">
+          <div class="notif-title">New helper matched to your responsive portfolio request</div>
+          <div class="notif-meta">Match <span class="meta-dot">•</span> 12 min ago</div>
+        </div>
+        <span class="notif-badge badge-unread">Unread</span>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-body">
+          <div class="notif-title">Your trust score increased after a solved request</div>
+          <div class="notif-meta">Reputation <span class="meta-dot">•</span> 1 hr ago</div>
+        </div>
+        <span class="notif-badge badge-unread">Unread</span>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-body">
+          <div class="notif-title">AI Center detected rising demand for interview prep</div>
+          <div class="notif-meta">Insight <span class="meta-dot">•</span> Today</div>
+        </div>
+        <span class="notif-badge badge-read">Read</span>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

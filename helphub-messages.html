@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HelpHub AI — Messages</title>
+<!-- <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"> -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #eeeae2;
+    --surface: #ffffff;
+    --surface2: #f5f2ed;
+    --border: rgba(0,0,0,0.09);
+    --border-input: rgba(0,0,0,0.13);
+    --text: #1a1c18;
+    --muted: #72736c;
+    --accent: #1e6b5a;
+    --accent-hover: #175a4b;
+    --panel-bg: #1e3330;
+    --msg-bubble: #eef1f0;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 0% 0%, rgba(170,215,190,0.45) 0%, transparent 45%),
+      radial-gradient(ellipse at 100% 0%, rgba(255,210,160,0.4) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 100%, rgba(210,200,235,0.2) 0%, transparent 50%);
+    min-height: 100vh;
+    /* font-family: var(--font-body); */
+    font-family: "Saira", sans-serif;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    height: 58px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .logo-box {
+    width: 34px; height: 34px;
+    background: var(--accent);
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    font-family: var(--font-head);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin-left: auto;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14.5px;
+    font-weight: 400;
+    padding: 6px 14px;
+    border-radius: 10px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active {
+    color: var(--text);
+    background: var(--surface);
+    font-weight: 500;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  /* PAGE WRAP */
+  .page-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 52px;
+    width: 100%;
+    flex: 1;
+  }
+
+  /* HERO BANNER */
+  .hero-banner {
+    background: var(--panel-bg);
+    border-radius: 20px;
+    padding: 44px 48px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 85% 50%, rgba(42,140,110,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .banner-eyebrow {
+    font-size: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+    margin-bottom: 18px;
+  }
+  .banner-h1 {
+    font-family: var(--font-head);
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    max-width: 700px;
+  }
+  .banner-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.65;
+    max-width: 560px;
+  }
+
+  /* MAIN GRID */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* LEFT — CONVERSATION STREAM */
+  .conv-panel {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 32px 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+  }
+  .panel-eyebrow {
+    font-size: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .panel-h2 {
+    font-family: var(--font-head);
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+  }
+
+  .msg-list { display: flex; flex-direction: column; gap: 0; }
+  .msg-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+  .msg-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .msg-item:first-child { padding-top: 0; }
+  .msg-body { flex: 1; }
+  .msg-header {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .msg-arrow {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 13px;
+  }
+  .msg-text {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 480px;
+  }
+  .msg-time {
+    flex-shrink: 0;
+    background: var(--msg-bubble);
+    border-radius: 50%;
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-head);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
+  /* RIGHT — SEND MESSAGE */
+  .send-panel {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 32px 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+  }
+
+  /* FORM */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  select, textarea {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text);
+    border: 1px solid var(--border-input);
+    border-radius: 11px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--surface);
+  }
+  select {
+    padding: 12px 40px 12px 14px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2372736c' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+  textarea {
+    padding: 13px 14px;
+    resize: vertical;
+    min-height: 130px;
+    line-height: 1.6;
+  }
+  textarea::placeholder { color: #b0ada6; }
+  select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(30,107,90,0.1);
+  }
+
+  .btn-send {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 6px;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-send:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-send:active { transform: translateY(0); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  nav           { animation: fadeUp 0.4s ease both; }
+  .hero-banner  { animation: fadeUp 0.45s 0.06s ease both; }
+  .conv-panel   { animation: fadeUp 0.45s 0.12s ease both; }
+  .send-panel   { animation: fadeUp 0.45s 0.18s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-box">H</div>
+    HelpHub AI
+  </a>
+  <ul class="nav-links">
+    <li><a href="./helphub-home.html">Dashboard</a></li>
+    <li><a href="./helphub-explore.html">Explore</a></li>
+    <li><a href="./helphub-messages.html" class="active">Messages</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE -->
+<div class="page-wrap">
+
+  <!-- HERO BANNER -->
+  <div class="hero-banner">
+    <div class="banner-eyebrow">Interaction / Messaging</div>
+    <h1 class="banner-h1">Keep support moving through direct communication.</h1>
+    <p class="banner-sub">Basic messaging gives helpers and requesters a clear follow-up path once a match happens.</p>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- LEFT -->
+    <div class="conv-panel">
+      <div class="panel-eyebrow">Conversation Stream</div>
+      <h2 class="panel-h2">Recent messages</h2>
+
+      <div class="msg-list">
+        <div class="msg-item">
+          <div class="msg-body">
+            <div class="msg-header">
+              Ayesha Khan <span class="msg-arrow">→</span> Sara Noor
+            </div>
+            <div class="msg-text">I checked your portfolio request. Share the breakpoint screenshots and I can suggest fixes.</div>
+          </div>
+          <div class="msg-time">09:45<br>AM</div>
+        </div>
+
+        <div class="msg-item">
+          <div class="msg-body">
+            <div class="msg-header">
+              Hassan Ali <span class="msg-arrow">→</span> Ayesha Khan
+            </div>
+            <div class="msg-text">Your event poster concept is solid. I would tighten the CTA and reduce the background texture.</div>
+          </div>
+          <div class="msg-time">11:10<br>AM</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="send-panel">
+      <div class="panel-eyebrow">Send Message</div>
+      <h2 class="panel-h2">Start a conversation</h2>
+
+      <div class="form-group">
+        <label for="to">To</label>
+        <select id="to">
+          <option>Ayesha Khan</option>
+          <option>Sara Noor</option>
+          <option>Hassan Ali</option>
+          <option>Zara Ahmed</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Share support details, ask for files, or suggest next steps."></textarea>
+      </div>
+
+      <button class="btn-send">Send</button>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

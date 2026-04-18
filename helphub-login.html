@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HelpHub AI — Login / Signup</title>
+<!-- <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"> -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #eeeae2;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.09);
+    --border-input: rgba(0,0,0,0.14);
+    --text: #1a1c18;
+    --muted: #72736c;
+    --accent: #1e6b5a;
+    --accent-hover: #185a4b;
+    --panel-bg: #1e3330;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 0% 0%, rgba(170,215,190,0.45) 0%, transparent 45%),
+      radial-gradient(ellipse at 100% 0%, rgba(255,210,160,0.4) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 100%, rgba(210,200,235,0.25) 0%, transparent 50%);
+    min-height: 100vh;
+    /* font-family: var(--font-body); */
+    font-family: "Saira", sans-serif;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    height: 60px;
+    background: transparent;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .logo-box {
+    width: 34px; height: 34px;
+    background: var(--accent);
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    font-family: var(--font-head);
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin-left: auto;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14.5px;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 48px 48px;
+  }
+
+  .auth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    align-items: stretch;
+  }
+
+  /* ── LEFT PANEL ── */
+  .left-panel {
+    background: var(--panel-bg);
+    border-radius: 22px;
+    padding: 44px 40px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .left-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(42,140,110,0.18) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .left-eyebrow {
+    font-size: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+  }
+  .left-h1 {
+    font-family: var(--font-head);
+    font-size: clamp(30px, 3.2vw, 42px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+  .left-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.72;
+    margin-bottom: 28px;
+  }
+  .left-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+  }
+  .left-bullets li {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.55;
+    padding-left: 16px;
+    position: relative;
+  }
+  .left-bullets li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ── RIGHT PANEL ── */
+  .right-panel {
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 44px 40px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.07);
+  }
+  .right-eyebrow {
+    font-size: 11px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .right-h2 {
+    font-family: var(--font-head);
+    font-size: clamp(26px, 2.8vw, 36px);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+
+  /* FORM */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .form-row .form-group { margin-bottom: 0; }
+  label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+  select, input[type="email"], input[type="password"] {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--border-input);
+    border-radius: 11px;
+    background: #fff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2372736c' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+  select:focus, input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(30,107,90,0.1);
+  }
+  input[type="password"] {
+    letter-spacing: 0.12em;
+    font-size: 16px;
+  }
+  input::placeholder { font-size: 14px; letter-spacing: 0; color: #aaa; }
+
+  .btn-continue {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-continue:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-continue:active { transform: translateY(0); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  nav         { animation: fadeUp 0.4s ease both; }
+  .left-panel { animation: fadeUp 0.45s 0.08s ease both; }
+  .right-panel{ animation: fadeUp 0.45s 0.16s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-box">H</div>
+    HelpHub AI
+  </a>
+  <ul class="nav-links">
+    <li><a href="./helphub-home.html">Home</a></li>
+    <li><a href="./helphub-explore.html">Explore</a></li>
+    <li><a href="./helphub-leaderboard.html">Leaderboard</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <div class="auth-grid">
+
+    <!-- LEFT -->
+    <div class="left-panel">
+      <div class="left-eyebrow">Community Access</div>
+      <h1 class="left-h1">Enter the support network.</h1>
+      <p class="left-sub">Choose a demo identity, set your role, and jump into a multi-page product flow designed for asking, offering, and tracking help with a premium interface.</p>
+      <ul class="left-bullets">
+        <li>Role-based entry for Need Help, Can Help, or Both</li>
+        <li>Direct path into dashboard, requests, AI Center, and community feed</li>
+        <li>Persistent demo session powered by LocalStorage</li>
+      </ul>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-panel">
+      <div class="right-eyebrow">Login / Signup</div>
+      <h2 class="right-h2">Authenticate your community profile</h2>
+
+      <div class="form-group">
+        <label for="demo-user">Select demo user</label>
+        <select id="demo-user">
+          <option>Ayesha Khan</option>
+          <option>Sara Noor</option>
+          <option>Ali Hassan</option>
+          <option>Zara Ahmed</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Role selection</label>
+        <select id="role">
+          <option>Both</option>
+          <option>Need Help</option>
+          <option>Can Help</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="community@helphub.ai" value="community@helphub.ai">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" value="password" placeholder="••••••••">
+        </div>
+      </div>
+
+      <button class="btn-continue">Continue to dashboard</button>
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>

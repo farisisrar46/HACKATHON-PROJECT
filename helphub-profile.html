@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HelpHub AI — Profile</title>
+<!-- <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"> -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #eeeae2;
+    --surface: #ffffff;
+    --surface2: #f5f2ed;
+    --border: rgba(0,0,0,0.09);
+    --border-input: rgba(0,0,0,0.13);
+    --text: #1a1c18;
+    --muted: #72736c;
+    --accent: #1e6b5a;
+    --accent-hover: #175a4b;
+    --panel-bg: #1e3330;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 0% 0%, rgba(170,215,190,0.45) 0%, transparent 45%),
+      radial-gradient(ellipse at 100% 0%, rgba(255,210,160,0.4) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 100%, rgba(210,200,235,0.2) 0%, transparent 50%);
+    min-height: 100vh;
+    /* font-family: var(--font-body); */
+    font-family: "Saira", sans-serif;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    height: 58px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .logo-box {
+    width: 34px; height: 34px;
+    background: var(--accent);
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    font-family: var(--font-head);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin-left: auto;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14.5px;
+    font-weight: 400;
+    padding: 6px 14px;
+    border-radius: 10px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active {
+    color: var(--text);
+    background: var(--surface);
+    font-weight: 500;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  /* PAGE WRAP */
+  .page-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 52px;
+    width: 100%;
+    flex: 1;
+  }
+
+  /* HERO BANNER */
+  .hero-banner {
+    background: var(--panel-bg);
+    border-radius: 20px;
+    padding: 42px 48px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 85% 50%, rgba(42,140,110,0.14) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .banner-eyebrow {
+    font-size: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+    margin-bottom: 16px;
+  }
+  .banner-h1 {
+    font-family: var(--font-head);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+  .banner-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.42);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .banner-dot { color: rgba(255,255,255,0.25); }
+
+  /* MAIN GRID */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 390px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* PANELS */
+  .panel {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 32px 30px 36px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+  }
+  .panel-eyebrow {
+    font-size: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .panel-h2 {
+    font-family: var(--font-head);
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    line-height: 1.15;
+  }
+
+  /* PUBLIC PROFILE — STATS */
+  .stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+  .stat-row:first-of-type { padding-top: 0; }
+  .stat-label {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 400;
+  }
+  .stat-val {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* SKILLS & BADGES */
+  .subsection { margin-top: 22px; }
+  .subsection-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    font-size: 13px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: var(--text);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,0,0,0.13);
+    background: var(--surface);
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+  .chip:hover { border-color: var(--accent); background: rgba(30,107,90,0.04); }
+
+  /* EDIT PROFILE FORM */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .form-group:last-of-type { margin-bottom: 0; }
+  label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-input);
+    border-radius: 11px;
+    background: var(--surface);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input[type="text"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(30,107,90,0.1);
+  }
+  input::placeholder { color: #b5b2ab; }
+
+  .btn-save {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 22px;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-save:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-save:active { transform: translateY(0); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  nav          { animation: fadeUp 0.4s ease both; }
+  .hero-banner { animation: fadeUp 0.45s 0.06s ease both; }
+  .panel.left  { animation: fadeUp 0.45s 0.12s ease both; }
+  .panel.right { animation: fadeUp 0.45s 0.18s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-box">H</div>
+    HelpHub AI
+  </a>
+  <ul class="nav-links">
+    <li><a href="./helphub-home.html">Dashboard</a></li>
+    <li><a href="./helphub-leaderboard.html">Onboarding</a></li>
+    <li><a href="./helphub-profile.html" class="active">Profile</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE -->
+<div class="page-wrap">
+
+  <!-- HERO BANNER -->
+  <div class="hero-banner">
+    <div class="banner-eyebrow">Profile</div>
+    <h1 class="banner-h1">Ayesha Khan</h1>
+    <div class="banner-sub">
+      Both <span class="banner-dot">•</span> Karachi
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- LEFT — PUBLIC PROFILE -->
+    <div class="panel left">
+      <div class="panel-eyebrow">Public Profile</div>
+      <h2 class="panel-h2">Skills and reputation</h2>
+
+      <div class="stat-row">
+        <span class="stat-label">Trust score</span>
+        <span class="stat-val">100%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Contributions</span>
+        <span class="stat-val">35</span>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Skills</div>
+        <div class="chips">
+          <span class="chip">Figma</span>
+          <span class="chip">UI/UX</span>
+          <span class="chip">HTML/CSS</span>
+          <span class="chip">Career Guidance</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Badges</div>
+        <div class="chips">
+          <span class="chip">Design Ally</span>
+          <span class="chip">Fast Responder</span>
+          <span class="chip">Top Mentor</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — EDIT PROFILE -->
+    <div class="panel right">
+      <div class="panel-eyebrow">Edit Profile</div>
+      <h2 class="panel-h2">Update your identity</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" value="Ayesha Khan">
+        </div>
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input type="text" id="location" value="Karachi">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="skills">Skills</label>
+        <input type="text" id="skills" value="Figma, UI/UX, HTML/CSS, Career Guidance">
+      </div>
+
+      <div class="form-group">
+        <label for="interests">Interests</label>
+        <input type="text" id="interests" value="Hackathons, UI/UX, Community Building">
+      </div>
+
+      <button class="btn-save">Save profile</button>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

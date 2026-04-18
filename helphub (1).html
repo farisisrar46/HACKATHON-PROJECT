@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HelpHub AI – Create Request</title>
+<!-- <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"> -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f0ede6;
+    --card: #ffffff;
+    --dark-card: #1e2a28;
+    --teal: #1a9e84;
+    --teal-light: #e4f5f1;
+    --teal-dark: #0f6e5a;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --border: #e5e3dc;
+    --input-bg: #faf9f7;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.09);
+  }
+
+  body {
+    /* font-family: 'DM Sans', sans-serif; */
+    font-family: "Saira", sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--teal);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+  }
+  .logo-name {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--text-primary);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .btn-nav {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+    background: var(--card);
+  }
+  .btn-nav:hover { background: var(--teal-light); border-color: var(--teal); color: var(--teal-dark); }
+
+  /* ── HERO BANNER ── */
+  .hero {
+    margin: 24px 48px 32px;
+    background: var(--dark-card);
+    border-radius: 24px;
+    padding: 48px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -40px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(26,158,132,0.28) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40%;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(255,160,80,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    max-width: 600px;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ── MAIN GRID ── */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 20px;
+    padding: 0 48px 60px;
+  }
+
+  /* ── CARD SHARED ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+
+  /* ── FORM CARD ── */
+  .form-group { margin-bottom: 22px; }
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    appearance: none;
+  }
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: var(--text-muted);
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(26,158,132,0.12);
+  }
+  .form-textarea {
+    resize: vertical;
+    min-height: 130px;
+    line-height: 1.7;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .select-wrap {
+    position: relative;
+  }
+  .select-wrap::after {
+    content: '';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--text-muted);
+    pointer-events: none;
+  }
+  .form-select { cursor: pointer; padding-right: 36px; }
+
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 11px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background .18s, border-color .18s;
+  }
+  .btn-secondary:hover { background: var(--teal-light); border-color: var(--teal); color: var(--teal-dark); }
+
+  .btn-primary {
+    background: var(--teal);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: background .18s, transform .12s;
+    letter-spacing: .01em;
+  }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  /* ── AI SIDEBAR ── */
+  .ai-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 84px;
+    align-self: start;
+  }
+  .ai-eyebrow {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  .ai-card h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 24px;
+  }
+
+  .ai-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+  }
+  .ai-row:last-child { border-bottom: 1px solid var(--border); }
+
+  .ai-row-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    min-width: 90px;
+    flex-shrink: 0;
+  }
+  .ai-row-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+    line-height: 1.5;
+  }
+  .ai-row-value.hint {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .ai-badge {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    border-radius: 50px;
+    padding: 3px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .ai-badge.low {
+    background: #fef3e2;
+    color: #b45309;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero     { animation: fadeUp .5s ease both; }
+  .card     { animation: fadeUp .5s ease .1s both; }
+  .ai-card  { animation: fadeUp .5s ease .2s both; }
+
+  /* ── AI live update simulation ── */
+  .ai-row-value.updating {
+    animation: pulse .6s ease;
+  }
+  @keyframes pulse {
+    0%   { opacity: 1; }
+    50%  { opacity: .4; }
+    100% { opacity: 1; }
+  }
+
+  @media (max-width: 900px) {
+    nav, .hero, .main { padding-left: 20px; padding-right: 20px; }
+    .main { grid-template-columns: 1fr; }
+    .ai-card { position: static; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">H</div>
+    <span class="logo-name">HelpHub AI</span>
+  </a>
+  <div class="nav-links">
+    <a href="./helphub-home.html">Dashboard</a>
+    <a href="./helphub-explore.html">Explore</a>
+    <button class="btn-nav" onclick="alert('Create Request')">Create Request</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Create Request</div>
+  <h1>Turn a rough problem into a clear help request.</h1>
+  <p>Use built-in AI suggestions for category, urgency, tags, and a stronger description rewrite.</p>
+</div>
+
+<!-- MAIN GRID -->
+<div class="main">
+
+  <!-- FORM CARD -->
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label">Title</label>
+      <input id="title-input" class="form-input" type="text"
+        placeholder="Need review on my JavaScript quiz app before submission"
+        oninput="updateAI(this.value)">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea id="desc-input" class="form-textarea"
+        placeholder="Explain the challenge, your current progress, deadline, and what kind of help would be useful."
+        oninput="updateAI(undefined, this.value)"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Tags</label>
+        <input id="tags-input" class="form-input" type="text"
+          placeholder="JavaScript, Debugging, Review"
+          oninput="updateAI()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <div class="select-wrap">
+          <select class="form-select" id="category-select" onchange="updateAI()">
+            <option>Web Development</option>
+            <option>Mobile</option>
+            <option>Data Science</option>
+            <option>Design</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Urgency</label>
+      <div class="select-wrap">
+        <select class="form-select" id="urgency-select" onchange="updateAI()">
+          <option>High</option>
+          <option>Medium</option>
+          <option>Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-secondary" onclick="applyAI()">Apply AI suggestions</button>
+      <button class="btn-primary" onclick="publish()">Publish request</button>
+    </div>
+  </div>
+
+  <!-- AI SIDEBAR -->
+  <div class="ai-card">
+    <div class="ai-eyebrow">AI Assistant</div>
+    <h2>Smart request guidance</h2>
+
+    <div class="ai-row">
+      <span class="ai-row-label">Suggested category</span>
+      <span class="ai-row-value" id="ai-category"><span class="ai-badge">Community</span></span>
+    </div>
+    <div class="ai-row">
+      <span class="ai-row-label">Detected urgency</span>
+      <span class="ai-row-value" id="ai-urgency"><span class="ai-badge low">Low</span></span>
+    </div>
+    <div class="ai-row">
+      <span class="ai-row-label">Suggested tags</span>
+      <span class="ai-row-value hint" id="ai-tags">Add more detail for smarter tags</span>
+    </div>
+    <div class="ai-row">
+      <span class="ai-row-label">Rewrite suggestion</span>
+      <span class="ai-row-value hint" id="ai-rewrite">Start describing the challenge to generate a stronger version.</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let debounceTimer;
+
+  const tagSuggestions = {
+    javascript: ['JavaScript', 'Debugging', 'Code Review'],
+    python: ['Python', 'Backend', 'Scripting'],
+    react: ['React', 'Frontend', 'Components'],
+    design: ['UI/UX', 'Figma', 'Design'],
+    css: ['CSS', 'Styling', 'Responsive'],
+    api: ['API', 'REST', 'Backend'],
+    default: ['Review', 'Help Needed', 'Feedback'],
+  };
+
+  const rewrites = [
+    "I'm building a JavaScript quiz app and need an experienced review before submission. Looking for feedback on logic, edge cases, and code quality.",
+    "My project deadline is approaching and I'd love a second pair of eyes on my code — especially around error handling and best practices.",
+    "Seeking a code review on a quiz application I built with JavaScript. Open to suggestions on structure, performance, and readability.",
+  ];
+
+  function flash(id) {
+    const el = document.getElementById(id);
+    el.classList.remove('updating');
+    void el.offsetWidth;
+    el.classList.add('updating');
+  }
+
+  function updateAI(titleVal, descVal) {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      const title = (titleVal ?? document.getElementById('title-input').value).toLowerCase();
+      const desc  = descVal  ?? document.getElementById('desc-input').value;
+      const urgency = document.getElementById('urgency-select').value;
+
+      // Category
+      let cat = 'Community';
+      if (title.includes('javascript') || title.includes('react') || title.includes('css') || title.includes('web')) cat = 'Web Dev';
+      else if (title.includes('python') || title.includes('data')) cat = 'Data Science';
+      else if (title.includes('design') || title.includes('figma')) cat = 'Design';
+      else if (title.includes('mobile') || title.includes('android') || title.includes('ios')) cat = 'Mobile';
+      flash('ai-category');
+      document.getElementById('ai-category').innerHTML = `<span class="ai-badge">${cat}</span>`;
+
+      // Urgency
+      let u = urgency;
+      if (desc.toLowerCase().includes('urgent') || desc.toLowerCase().includes('deadline') || desc.toLowerCase().includes('asap')) u = 'High';
+      const urgencyClass = u === 'High' ? '' : 'low';
+      flash('ai-urgency');
+      document.getElementById('ai-urgency').innerHTML = `<span class="ai-badge ${urgencyClass}">${u}</span>`;
+
+      // Tags
+      let tags = tagSuggestions.default;
+      for (const [key, val] of Object.entries(tagSuggestions)) {
+        if (title.includes(key)) { tags = val; break; }
+      }
+      flash('ai-tags');
+      if (title.length > 5) {
+        document.getElementById('ai-tags').className = 'ai-row-value';
+        document.getElementById('ai-tags').textContent = tags.join(', ');
+      } else {
+        document.getElementById('ai-tags').className = 'ai-row-value hint';
+        document.getElementById('ai-tags').textContent = 'Add more detail for smarter tags';
+      }
+
+      // Rewrite
+      flash('ai-rewrite');
+      if (desc.length > 20) {
+        const pick = rewrites[Math.floor(Math.random() * rewrites.length)];
+        document.getElementById('ai-rewrite').className = 'ai-row-value';
+        document.getElementById('ai-rewrite').textContent = pick;
+      } else if (title.length > 10) {
+        document.getElementById('ai-rewrite').className = 'ai-row-value hint';
+        document.getElementById('ai-rewrite').textContent = 'Add a description to get a rewrite suggestion.';
+      } else {
+        document.getElementById('ai-rewrite').className = 'ai-row-value hint';
+        document.getElementById('ai-rewrite').textContent = 'Start describing the challenge to generate a stronger version.';
+      }
+    }, 400);
+  }
+
+  function applyAI() {
+    const tags = document.getElementById('ai-tags').textContent;
+    const cat  = document.getElementById('ai-category').textContent.trim();
+    const rewrite = document.getElementById('ai-rewrite').textContent;
+
+    if (!tags.includes('Add more')) document.getElementById('tags-input').value = tags;
+    if (rewrite.length > 40 && !rewrite.includes('Start') && !rewrite.includes('Add'))
+      document.getElementById('desc-input').value = rewrite;
+
+    // Flash the form inputs
+    ['tags-input','desc-input'].forEach(id => {
+      const el = document.getElementById(id);
+      el.style.transition = 'border-color .2s, box-shadow .3s';
+      el.style.borderColor = 'var(--teal)';
+      el.style.boxShadow = '0 0 0 3px rgba(26,158,132,0.15)';
+      setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 1200);
+    });
+  }
+
+  function publish() {
+    const title = document.getElementById('title-input').value.trim();
+    if (!title) { document.getElementById('title-input').focus(); return; }
+    alert('Request published successfully!');
+  }
+</script>
+</body>
+</html>

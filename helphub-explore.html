@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HelpHub AI – Explore</title>
+<!-- <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"> -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f0ede6;
+    --card: #ffffff;
+    --dark-card: #1e2a28;
+    --teal: #1a9e84;
+    --teal-light: #e4f5f1;
+    --teal-dark: #0f6e5a;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --border: #e5e3dc;
+    --input-bg: #faf9f7;
+    --radius: 18px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.055);
+  }
+
+  body {
+    /* font-family: 'DM Sans', sans-serif; */
+    font-family: "Saira", sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 62px;
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 34px; height: 34px;
+    background: var(--teal);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700; font-size: 15px; color: #fff;
+  }
+  .logo-name {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600; font-size: 15px;
+    color: var(--text-primary);
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 4px;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 14px; font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 50px;
+    transition: background .18s, color .18s;
+  }
+  .nav-links a:hover { color: var(--text-primary); background: rgba(0,0,0,0.05); }
+  .nav-links a.active {
+    background: var(--dark-card);
+    color: #fff;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    margin: 20px 48px 28px;
+    background: var(--dark-card);
+    border-radius: 22px;
+    padding: 44px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -50px; right: -30px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(26,158,132,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -70px; left: 45%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,160,80,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 800; color: #fff;
+    line-height: 1.18; max-width: 580px; margin-bottom: 14px;
+  }
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    max-width: 480px; line-height: 1.7;
+  }
+
+  /* ── LAYOUT ── */
+  .page-body {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    padding: 0 48px 60px;
+    align-items: start;
+  }
+
+  /* ── FILTER PANEL ── */
+  .filter-panel {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 82px;
+  }
+  .filter-eyebrow {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 10px;
+  }
+  .filter-panel h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--text-primary); line-height: 1.2;
+    margin-bottom: 28px;
+  }
+
+  .filter-group { margin-bottom: 24px; }
+  .filter-label {
+    display: block;
+    font-size: 13px; font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .filter-select, .filter-input {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; color: var(--text-primary);
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    outline: none;
+    appearance: none;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  .filter-input::placeholder { color: var(--text-muted); }
+  .filter-select:focus, .filter-input:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(26,158,132,0.1);
+  }
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '';
+    position: absolute; right: 12px; top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--text-muted);
+    pointer-events: none;
+  }
+  .filter-select { cursor: pointer; padding-right: 32px; }
+  .filter-divider {
+    height: 1px; background: var(--border); margin: 4px 0 20px;
+  }
+
+  /* ── FEED ── */
+  .feed { display: flex; flex-direction: column; gap: 16px; }
+
+  /* ── REQUEST CARD ── */
+  .req-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    transition: box-shadow .2s, transform .15s;
+    cursor: pointer;
+  }
+  .req-card:hover {
+    box-shadow: 0 6px 28px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+  }
+
+  .card-badges {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 12px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px; font-weight: 500;
+    padding: 4px 12px; border-radius: 50px;
+    border: 1.5px solid;
+  }
+  .badge-cat  { color: var(--teal-dark);  background: var(--teal-light);  border-color: rgba(26,158,132,0.25); }
+  .badge-high { color: #b91c1c; background: #fef2f2; border-color: rgba(185,28,28,0.2); }
+  .badge-medium { color: #b45309; background: #fef3e2; border-color: rgba(180,83,9,0.2); }
+  .badge-low  { color: #1d4ed8; background: #eff6ff; border-color: rgba(29,78,216,0.2); }
+  .badge-solved { color: #15803d; background: #f0fdf4; border-color: rgba(21,128,61,0.2); }
+  .badge-open   { color: #7c3aed; background: #f5f3ff; border-color: rgba(124,58,237,0.2); }
+
+  .req-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 17px; font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.35; margin-bottom: 8px;
+  }
+  .req-desc {
+    font-size: 14px; color: var(--text-secondary);
+    line-height: 1.65; margin-bottom: 14px;
+  }
+  .req-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font-size: 12px; font-weight: 500;
+    padding: 4px 12px; border-radius: 50px;
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .req-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .req-author { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .req-meta   { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  .btn-open {
+    font-size: 13px; font-weight: 600;
+    color: var(--text-primary);
+    background: none; border: none; cursor: pointer;
+    padding: 7px 16px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    transition: background .18s, border-color .18s, color .18s;
+  }
+  .btn-open:hover {
+    background: var(--teal-light);
+    border-color: var(--teal);
+    color: var(--teal-dark);
+  }
+
+  /* empty state */
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 15px;
+    display: none;
+  }
+
+  /* animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero          { animation: fadeUp .45s ease both; }
+  .filter-panel  { animation: fadeUp .45s ease .08s both; }
+  .req-card      { animation: fadeUp .45s ease both; }
+
+  @media (max-width: 860px) {
+    nav, .hero, .page-body { padding-left: 18px; padding-right: 18px; }
+    .page-body { grid-template-columns: 1fr; }
+    .filter-panel { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">H</div>
+    <span class="logo-name">HelpHub AI</span>
+  </a>
+  <div class="nav-links">
+    <a href="./helphub-home.html">Dashboard</a>
+    <a href="./helphub-explore.html" class="active">Explore</a>
+    <a href="./helphub-leaderboard.html">Leaderboard</a>
+    <a href="./helphub-notifications.html">Notifications</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Explore / Feed</div>
+  <h1>Browse help requests with filterable community context.</h1>
+  <p>Filter by category, urgency, skills, and location to surface the best matches.</p>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- FILTER PANEL -->
+  <aside class="filter-panel">
+    <div class="filter-eyebrow">Filters</div>
+    <h2>Refine the feed</h2>
+
+    <div class="filter-group">
+      <div class="filter-divider"></div>
+      <label class="filter-label">Category</label>
+      <div class="select-wrap">
+        <select class="filter-select" id="f-category" onchange="filterFeed()">
+          <option value="">All categories</option>
+          <option value="Web Development">Web Development</option>
+          <option value="Design">Design</option>
+          <option value="Career">Career</option>
+          <option value="Mobile">Mobile</option>
+          <option value="Data Science">Data Science</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-divider"></div>
+      <label class="filter-label">Urgency</label>
+      <div class="select-wrap">
+        <select class="filter-select" id="f-urgency" onchange="filterFeed()">
+          <option value="">All urgency levels</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-divider"></div>
+      <label class="filter-label">Skills</label>
+      <input class="filter-input" id="f-skills" type="text" placeholder="React, Figma, Git/GitHub" oninput="filterFeed()">
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-divider"></div>
+      <label class="filter-label">Location</label>
+      <input class="filter-input" id="f-location" type="text" placeholder="Karachi, Lahore, Remote" oninput="filterFeed()">
+    </div>
+  </aside>
+
+  <!-- FEED -->
+  <main>
+    <div class="feed" id="feed"></div>
+    <div class="empty" id="empty-state">No requests match your filters.</div>
+  </main>
+
+</div>
+
+<script>
+  const requests = [
+    {
+      category: 'Web Development',
+      urgency: 'High',
+      status: 'Solved',
+      title: 'Need help',
+      desc: 'helpn needed',
+      tags: [],
+      author: 'Ayesha Khan',
+      location: 'Karachi',
+      helpers: 1,
+    },
+    {
+      category: 'Web Development',
+      urgency: 'High',
+      status: 'Solved',
+      title: 'Need help making my portfolio responsive before demo day',
+      desc: 'My HTML/CSS portfolio breaks on tablets and I need layout guidance before tomorrow evening.',
+      tags: ['HTML/CSS', 'Responsive', 'Portfolio'],
+      author: 'Sara Noor',
+      location: 'Karachi',
+      helpers: 1,
+    },
+    {
+      category: 'Design',
+      urgency: 'Medium',
+      status: 'Open',
+      title: 'Looking for Figma feedback on a volunteer event poster',
+      desc: 'I have a draft poster for a campus community event and want sharper hierarchy, spacing, and CTA copy.',
+      tags: ['Figma', 'Poster', 'Design Review'],
+      author: 'Ayesha Khan',
+      location: 'Lahore',
+      helpers: 1,
+    },
+    {
+      category: 'Career',
+      urgency: 'Low',
+      status: 'Solved',
+      title: 'Need mock interview support for internship applications',
+      desc: 'Applying to frontend internships and need someone to practice behavioral and technical interview questions with me.',
+      tags: ['Interview Prep', 'Career', 'Frontend'],
+      author: 'Sara Noor',
+      location: 'Remote',
+      helpers: 2,
+    },
+  ];
+
+  function urgencyClass(u) {
+    return u === 'High' ? 'badge-high' : u === 'Medium' ? 'badge-medium' : 'badge-low';
+  }
+  function statusClass(s) {
+    return s === 'Solved' ? 'badge-solved' : 'badge-open';
+  }
+
+  function renderCard(r) {
+    const tagsHtml = r.tags.map(t => `<span class="tag">${t}</span>`).join('');
+    return `
+      <div class="req-card">
+        <div class="card-badges">
+          <span class="badge badge-cat">${r.category}</span>
+          <span class="badge ${urgencyClass(r.urgency)}">${r.urgency}</span>
+          <span class="badge ${statusClass(r.status)}">${r.status}</span>
+        </div>
+        <div class="req-title">${r.title}</div>
+        <div class="req-desc">${r.desc}</div>
+        ${tagsHtml ? `<div class="req-tags">${tagsHtml}</div>` : ''}
+        <div class="req-footer">
+          <div>
+            <div class="req-author">${r.author}</div>
+            <div class="req-meta">${r.location} &bull; ${r.helpers} helper${r.helpers !== 1 ? 's' : ''} interested</div>
+          </div>
+          <button class="btn-open" onclick="alert('Opening: ${r.title.replace(/'/g,"\\'")}')">Open details</button>
+        </div>
+      </div>`;
+  }
+
+  function filterFeed() {
+    const cat  = document.getElementById('f-category').value.toLowerCase();
+    const urg  = document.getElementById('f-urgency').value.toLowerCase();
+    const skills = document.getElementById('f-skills').value.toLowerCase().trim();
+    const loc  = document.getElementById('f-location').value.toLowerCase().trim();
+
+    const filtered = requests.filter(r => {
+      if (cat  && r.category.toLowerCase() !== cat) return false;
+      if (urg  && r.urgency.toLowerCase()  !== urg) return false;
+      if (skills) {
+        const keywords = skills.split(',').map(s => s.trim()).filter(Boolean);
+        const haystack = (r.tags.join(' ') + ' ' + r.title + ' ' + r.desc).toLowerCase();
+        if (!keywords.some(k => haystack.includes(k))) return false;
+      }
+      if (loc) {
+        if (!r.location.toLowerCase().includes(loc)) return false;
+      }
+      return true;
+    });
+
+    const feed = document.getElementById('feed');
+    const empty = document.getElementById('empty-state');
+    feed.innerHTML = filtered.map(renderCard).join('');
+    empty.style.display = filtered.length === 0 ? 'block' : 'none';
+  }
+
+  // initial render
+  filterFeed();
+</script>
+</body>
+</html>
